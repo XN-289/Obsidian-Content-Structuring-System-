@@ -1,77 +1,147 @@
-# Obsidian Content Structuring System
+<div align="center">
 
-[中文](#简介) | [English](#english)
+# 🧬 Obsidian Content Structuring System
 
----
+**把散落的文稿变成可碰撞、可生长的内容单元网络。**
 
-## 简介
+不只是整理——是用已有内容生成你从未想过的新想法。
 
-**把本地大量文稿、推文、选题、案例变成可复用、可追溯、可重组的内容结构化工程。**
+[English](#english) · [快速开始](#快速开始) · [创意引擎](#创意引擎) · [安装](#安装)
 
-这不是一个笔记整理工具。它是一套完整的内容资产工程化系统，基于 Obsidian 构建，配合 Node.js 脚本和 AI Agent 工作流，把你的存量内容从「堆在文件夹里的库存」变成「能持续生长、能跨主题重组的内容单元网络」。
-
-### 核心能力
-
-- **内容单元抽取**：从原始文稿中自动抽取问题、概念、观点、案例、方案五类结构化单元
-- **主题地图**：按主题聚合内容单元，形成可浏览的知识网络
-- **选题装配**：从现有单元跨主题重组出新的选题骨架和表达结构
-- **关系与去重**：自动识别单元间关系（回应/解释/证明/冲突）和重复内容
-- **脉络标注**：为每个单元标注叙事位置、情绪基调、核心意图等"基因信息"
-- **Obsidian 原生**：所有内容单元都是独立 Markdown 文件，支持双链、图谱、标签
-
-### 适合谁
-
-- 本地已经积累 50+ 篇文稿的内容创作者
-- 想把旧内容变成可复用资产的公众号/博客作者
-- 需要在 Obsidian 里构建内容知识网络的用户
-- 想让 AI Agent 围绕已有素材持续生成新内容的团队
-
-### 不适合谁
-
-- 只有零散素材，想做轻量整理
-- 只想优化单篇内容
-- 没有明确内容边界就想全量处理
+</div>
 
 ---
 
-## English
+## 它是什么
 
-**Turn your local content archive into a reusable, traceable, recombinable structured content project.**
+你有几百篇文章散落在文件夹里。它们各自独立，互不相识。
 
-This is not a note-taking tool. It's a complete content asset engineering system built on Obsidian, powered by Node.js scripts and AI Agent workflows. It transforms your content from "files sitting in folders" into "content unit networks that can grow and cross-pollinate."
+这个系统把每篇文章拆成 5 类**内容单元**（问题、概念、观点、案例、方案），然后：
 
-### Core Capabilities
+- 在单元之间建立**关系网络**（回应、解释、证明、冲突）
+- 用**主题地图**聚合相关内容
+- 用**选题装配**跨主题重组出新文章骨架
+- 用**碰撞引擎**把不相关的单元强制合成新想法
+- 用**张力发现**找到你自己都没意识到的逻辑矛盾
 
-- **Content Unit Extraction**: Automatically extract 5 types of structured units from raw articles — Questions, Concepts, Opinions, Cases, Solutions
-- **Topic Maps**: Aggregate content units by topic into browsable knowledge networks
-- **Topic Assembly**: Cross-pollinate existing units into new topic skeletons and expression structures
-- **Relationships & Deduplication**: Auto-detect unit relationships (respond/explain/prove/conflict) and duplicate content
-- **Narrative Annotation**: Tag each unit with narrative position, emotional tone, article intent — the "genetic code" of content
-- **Obsidian Native**: All content units are standalone Markdown files with wikilinks, graph view, and tag support
-
-### Who It's For
-
-- Content creators with 50+ articles in local storage
-- Blog/newsletter authors who want to turn old content into reusable assets
-- Users building content knowledge networks in Obsidian
-- Teams wanting AI Agents to generate new content from existing material
+```
+                    ┌─────────────┐
+                    │  原始文稿    │
+                    └──────┬──────┘
+                           │ 抽取
+                    ┌──────▼──────┐
+              ┌─────┤  内容单元库  ├─────┐
+              │     └──────┬──────┘     │
+              │            │ 关系       │ 碰撞
+        ┌─────▼─────┐ ┌───▼────┐ ┌─────▼─────┐
+        │  主题地图  │ │关系网络│ │  创意引擎  │
+        └─────┬─────┘ └───┬────┘ └─────┬─────┘
+              │            │            │
+        ┌─────▼────────────▼────────────▼─────┐
+        │           选题装配 / 新文章           │
+        └─────────────────────────────────────┘
+```
 
 ---
 
-## 快速开始
+## 5 类内容单元
 
-### 安装
+| 类型 | 前缀 | 问什么 | 示例 |
+|------|------|--------|------|
+| 问题 | `QST` | 读者在问什么？ | "为什么越努力越孤独？" |
+| 概念 | `CON` | 这个东西到底是什么？ | "内卷 = 无效竞争的自我强化" |
+| 观点 | `OPI` | 你认为怎样？ | "努力的回报被结构性地高估了" |
+| 案例 | `CAS` | 发生了什么？ | "某大厂员工连续加班后猝死" |
+| 方案 | `SOL` | 怎么做？ | "先识别结构性阻力，再决定投入方向" |
 
-#### Claude Code
+每个单元还携带**脉络字段**——叙事位置、情绪基调、核心意图——让你知道这个单元在原文中扮演什么角色。
+
+---
+
+## 创意引擎
+
+这是系统的核心差异。不只是提取已有内容，而是**生成不存在的想法**。
+
+### ⚡ 碰撞引擎
+
+从不同主题域随机配对单元，强制合成新问题。
+
+```bash
+node 07-脚本与工具/collision-engine.js --theme1 教育 --theme2 劳动 --count 10
+```
+
+> "工具理性" × "外卖骑手" → 如果外卖骑手是工具理性的极端形态，那教育系统培养的是不是同一种人？
+
+### 🔍 张力发现
+
+扫描所有观点单元，找到隐含的逻辑矛盾。
+
+```bash
+node 07-脚本与工具/tension-finder.js
+```
+
+> 文章 A 说"努力无用"，文章 B 说"选择比努力重要"——两者都对，但它们之间有一篇未写的文章。
+
+### 🔬 论证模式挖掘
+
+分析你的论证习惯：你最常用什么结构？哪些结构你从没用过？
+
+```bash
+node 07-脚本与工具/pattern-miner.js
+```
+
+> 你用了 67 次"深层归因"，但从未用过"综合超越"（A 和 B 都不完整，答案是 C）。
+
+### 🎲 随机漫步
+
+从一个孤立节点出发，沿最弱关系走 5 步，发现意想不到的连接。
+
+```bash
+node 07-脚本与工具/serendipity-feed.js
+```
+
+> 你从"做题家孤独"走到了"食物与阶层"。这两个看似无关的节点之间，可能存在一篇文章。
+
+### 📊 来源产率分析
+
+哪些原始文章产出了最多可复用单元？
+
+```bash
+node 07-脚本与工具/source-yield.js
+```
+
+> "为什么你越努力越孤独"产出了 5 个单元、8 条关系。"大学生金融扫盲"产出了 5 个单元、0 条关系。
+
+---
+
+## 工作流程
+
+系统按 4 个模式逐档升级，每档有明确的升档闸门：
+
+```
+审计模式 ──→ 样本模式 ──→ 批量模式 ──→ 全量模式
+   │              │              │              │
+   │ 50+文件      │ 15+单元      │ 连续2批      │ 持续
+   │ 80000+字     │ 口径稳定     │ 无返工       │ 扩展
+   │ 边界明确     │ 索引跑通     │ 误判≤3/30    │
+```
+
+默认交付到「系统能用了」，不追求首次全量完成。
+
+---
+
+## 安装
+
+### Claude Code
 
 ```bash
 claude skill add XN-289/obsidian-content-system
 ```
 
-#### 手动安装
+### 手动安装
 
 ```bash
-git clone git@github.com:XN-289/Obsidian-based-content-structuring-system.git
+git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-.git
 ```
 
 ### 最短启动链路
@@ -96,108 +166,65 @@ node 07-脚本与工具/generate-duplicate-candidates.js
 node 07-脚本与工具/fill-obsidian-links.js
 node 07-脚本与工具/summarize-system.js
 
-# 6. 用真实单元重组新选题
-node 07-脚本与工具/assemble-topic-from-units.js --title '你的选题' --auto --top 3
+# 6. 生成新想法
+node 07-脚本与工具/collision-engine.js
+node 07-脚本与工具/tension-finder.js
 ```
-
-详见 [docs/quickstart.md](docs/quickstart.md)。
 
 ---
 
-## 系统结构
+## 工程结构
 
 ```
 {工程根}/
-├── AGENTS.md                 # 跨宿主规则、目录职责
-├── CLAUDE.md                 # Claude Code 说明
-├── SOURCE_OF_TRUTH.md        # 数据权威索引
-├── README.md
-├── 00-规则与索引/             # 系统规则、字段规范、关系规则
-├── 01-原始素材区/             # 原始文稿副本（不可改写）
-├── 02-内容单元库/             # 5 类结构化内容单元
-│   ├── 问题单元/
-│   ├── 概念单元/
-│   ├── 观点单元/
-│   ├── 案例单元/
-│   └── 方案单元/
-├── 03-处理状态/               # 进度、索引、日志
-├── 04-模板/                   # 7 份模板文件
-├── 05-主题地图/               # 主题层组织
-├── 06-选题装配/               # 面向发布的重组稿
-└── 07-脚本与工具/             # 18 个 Node.js 脚本
+├── AGENTS.md                    # 跨宿主规则
+├── CLAUDE.md                    # Claude Code 说明
+├── SOURCE_OF_TRUTH.md           # 数据权威索引
+├── 00-规则与索引/               # 8 份规则文件
+├── 01-原始素材区/               # 原始副本（不可改写）
+├── 02-内容单元库/               # 5 类结构化单元
+│   ├── 问题单元/ QST-*.md
+│   ├── 概念单元/ CON-*.md
+│   ├── 观点单元/ OPI-*.md
+│   ├── 案例单元/ CAS-*.md
+│   └── 方案单元/ SOL-*.md
+├── 03-处理状态/                 # 进度、索引、报告
+├── 04-模板/                     # 7 份模板
+├── 05-主题地图/                 # 主题聚合层
+├── 06-选题装配/                 # 面向发布的重组稿
+├── 07-脚本与工具/               # 23 个 Node.js 脚本
+└── 08-创意工作区/               # 选题库、创意边界地图
 ```
 
 ---
 
-## 内容单元
-
-系统把内容拆成 5 类最小语义对象：
-
-| 类型 | 前缀 | 核心字段 | 用途 |
-|------|------|----------|------|
-| 问题单元 | `QST` | `question_text`, `question_type` | 捕捉读者面临的核心问题 |
-| 概念单元 | `CON` | `concept_definition`, `concept_function` | 提炼关键概念定义 |
-| 观点单元 | `OPI` | `core_claim`, `claim_scope` | 提取核心判断和立场 |
-| 案例单元 | `CAS` | `case_summary`, `case_process`, `case_result` | 记录具体事件和数据 |
-| 方案单元 | `SOL` | `action_steps`, `expected_result` | 沉淀可执行的方法路径 |
-
-每个单元还携带脉络字段（`narrative_position`, `emotional_tone`, `article_intent`, `source_article_title`），记录它在原文中的叙事位置和情绪基调。
-
-### 关系类型
-
-- `回应`：一个单元直接回应另一个
-- `解释`：概念解释问题/观点/方案
-- `证明`：案例证明观点/方案/问题判断
-- `冲突`：两个单元在判断方向上直接冲突
-
-### 去重类型
-
-- `完全重复` / `同义重复`：默认合并
-- `近似重复` / `重复讲述`：保留独立单元
-
----
-
-## 工作流程
-
-系统按 4 个模式逐档升级，每档有明确的升档闸门：
-
-```
-审计模式 → 样本模式 → 批量模式 → 全量模式
-```
-
-1. **审计模式**：统计素材规模，判断是否满足门槛（50+ 文件或 80000+ 字）
-2. **样本模式**：处理 3-5 篇样本，验证结构可行性，产出 15+ 内容单元
-3. **批量模式**：按批次推进，每批复盘，确认规则稳定
-4. **全量模式**：对剩余库存持续扩展
-
-默认交付目标是「系统能用了」，不追求首次全量完成。
-
----
-
-## 工具脚本
+## 全部脚本
 
 | 脚本 | 用途 |
 |------|------|
 | `init-content-system.js` | 初始化工程骨架 |
-| `generate-source-registry.js` | 批量生成来源注册候选 |
-| `rebuild-processing-ledger.js` | 重建原始素材索引与待处理清单 |
-| `extract-sample-units.js` | 从样本文稿抽取内容单元草稿 |
-| `generate-unit-draft.js` | 生成内容单元草稿 |
+| `extract-sample-units.js` | 从文稿抽取内容单元 |
+| `generate-unit-draft.js` | 生成单元草稿 |
 | `deep-extract.js` | 深度抽取脉络字段 |
 | `annotate-narrative-fields.js` | 批量标注脉络字段 |
-| `identify-high-value-units.js` | 识别高价值内容单元 |
-| `generate-link-map.js` | 生成关系索引与关系总览 |
-| `generate-duplicate-candidates.js` | 生成去重候选与冲突审计 |
-| `fill-obsidian-links.js` | 补全 Obsidian `[[双链]]` |
-| `assemble-topic-from-units.js` | 从单元装配主题地图与选题 |
+| `identify-high-value-units.js` | 识别高价值单元 |
+| `generate-source-registry.js` | 批量生成来源候选 |
+| `rebuild-processing-ledger.js` | 重建原始索引 |
+| `generate-link-map.js` | 生成关系索引 |
+| `generate-duplicate-candidates.js` | 生成去重候选 |
+| `fill-obsidian-links.js` | 补全 Obsidian 双链 |
+| `assemble-topic-from-units.js` | 从单元装配选题 |
 | `smart-assemble.js` | 智能选题装配 |
 | `run-batch.js` | 批量处理原始素材 |
 | `run-batch-direct.js` | 直接批量处理 |
 | `run-batch-from-file.js` | 从文件列表批量处理 |
 | `process-pending-batches.js` | 处理待处理批次 |
 | `summarize-system.js` | 输出系统状态总览 |
-
-所有脚本通过 `node` 运行，详见 [docs/quickstart.md](docs/quickstart.md)。
+| **`collision-engine.js`** | **⚡ 碰撞引擎：跨域生成新想法** |
+| **`tension-finder.js`** | **🔍 张力发现：找隐含矛盾** |
+| **`pattern-miner.js`** | **🔬 论证模式挖掘：分析论证习惯** |
+| **`serendipity-feed.js`** | **🎲 随机漫步：发现意外连接** |
+| **`source-yield.js`** | **📊 来源产率：分析原始文章价值** |
 
 ---
 
@@ -205,24 +232,41 @@ node 07-脚本与工具/assemble-topic-from-units.js --title '你的选题' --au
 
 | 文件 | 用途 |
 |------|------|
-| `SKILL.md` | Claude Code / Codex skill 定义 |
-| `AGENTS.md` | 跨宿主规则（复制到工程根） |
-| `CLAUDE.md` | Claude Code 说明（复制到工程根） |
-| `SOURCE_OF_TRUTH.md` | 数据权威索引（复制到工程根） |
-| `scaffold/root/` | 初始化时复制到工程根的文件 |
-| `scaffold/rules/` | 初始化时复制到 `00-规则与索引/` 的规则 |
-| `templates/` | 7 份内容单元和选题模板 |
-| `tools/` | 18 个 Node.js 处理脚本 |
+| `SKILL.md` | Claude Code / Codex skill 定义（决策树结构） |
+| `AGENTS.md` | 跨宿主规则 |
+| `CLAUDE.md` | Claude Code 说明 |
+| `SOURCE_OF_TRUTH.md` | 数据权威索引 |
+| `scaffold/` | 新工程初始化文件 |
+| `templates/` | 7 份模板 |
+| `tools/` | 23 个 Node.js 脚本 |
 | `docs/` | 快速启动和验收标准 |
 
 ---
 
-## 适用场景
+## English
 
-- **公众号内容复用**：把 200 篇旧文章拆成内容单元，跨主题重组出新选题
-- **知识库构建**：把课程稿、案例、研究素材结构化为可检索的知识网络
-- **AI Agent 内容生产**：让 AI 基于结构化单元持续生成新内容，而不是每次都重读原文
-- **选题发现**：通过关系网络和主题地图，发现隐藏的内容关联和选题盲区
+**Turn your content archive into a collision-ready, self-growing content unit network.**
+
+Not just organization — generate ideas you never thought of from content you already have.
+
+### Core Capabilities
+
+- **Content Unit Extraction**: 5 types — Questions, Concepts, Opinions, Cases, Solutions
+- **Relationship Network**: respond / explain / prove / conflict
+- **Topic Maps & Assembly**: cross-pollinate units into new article skeletons
+- **Collision Engine**: force synthesis between unrelated units → new questions
+- **Tension Finder**: discover implicit contradictions across your opinions
+- **Pattern Mining**: analyze your argumentation habits
+- **Random Walk**: find unexpected connections through weakest links
+- **Source Yield**: which articles produced the most reusable units?
+
+### Install
+
+```bash
+claude skill add XN-289/obsidian-content-system
+# or
+git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-.git
+```
 
 ---
 
