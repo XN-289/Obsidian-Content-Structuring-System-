@@ -1,0 +1,19 @@
+# User content
+01-原始素材区/
+02-内容单元库/
+03-处理状态/
+05-主题地图/
+06-选题装配/
+08-创意工作区/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+
+# Obsidian workspace
+.obsidian/workspace.json
+.obsidian/graph.json
