@@ -1,9 +1,9 @@
 ---
 name: obsidian-content-system
 description: |
-  Obsidian 内容结构化系统。把本地文稿变成可重组的内容单元网络，通过碰撞、张力发现、模式挖掘生成新选题。
+  Obsidian 内容结构化系统。把本地文稿变成可重组的内容单元网络，通过 RAG 语义检索和跨域碰撞生成新选题。
   触发方式：/obsidian-content-system、/内容结构化系统、「把我的内容做成结构化系统」「帮我搭内容资产工程」
-  Content structuring system. Turns articles into reusable units, then generates new ideas through collision, tension discovery, and pattern mining.
+  Content structuring system. Turns articles into reusable units, then generates new ideas through RAG retrieval and cross-domain collision.
   Trigger: /obsidian-content-system, "build a content structuring system"
 ---
 
@@ -17,7 +17,9 @@ description: |
 
 ## 核心对象
 
-5 类内容单元，每类一个前缀：
+7 类内容单元，每类一个前缀：
+
+**分析型单元（论证用）：**
 
 | 类型 | 前缀 | 核心问题 |
 |------|------|----------|
@@ -25,11 +27,33 @@ description: |
 | 概念单元 | CON | 这个东西到底是什么？ |
 | 观点单元 | OPI | 你认为怎样？ |
 | 案例单元 | CAS | 发生了什么？ |
-| 方案单元 | SOL | 怎么做？ |
+| 方案单元 | SOL | 怎么做？（可选，非每篇文章都需要） |
+
+**感受型单元（素材用）：**
+
+| 类型 | 前缀 | 核心问题 |
+|------|------|----------|
+| 感受单元 | FEE | 你在感受什么？ |
+| 观察单元 | OBS | 你注意到了什么？ |
 
 文件名：`{TYPE}-{YYYYMMDD}-{NNN}_标题.md`，存入 `02-内容单元库/{类型单元}/`。
 
 字段规范见 `00-规则与索引/内容单元字段规范.md`。关系规则见 `00-规则与索引/内容单元关系规则.md`。
+
+---
+
+## 内容类型学
+
+不同类型的文章有不同的自然结构。不要把所有内容都塞进同一种框架。
+
+| 类型 | 特征 | 典型单元组合 |
+|------|------|------------|
+| 结构分析型 | 用理论框架拆解现象 | QST+CON+OPI+CAS+[SOL] |
+| 矛盾揭示型 | 展示一个无法调和的矛盾 | OPI+OPI（冲突） |
+| 故事驱动型 | 从一个故事切入 | OBS+CAS+OPI |
+| 文化批评型 | 分析文化现象的历史脉络 | OBS+CON+OPI+CAS |
+| 清单解构型 | 拆解一句俗语或流行观念 | QST+OPI+CAS |
+| 情绪表达型 | 表达一种感受，不需要结论 | FEE+OBS+[OPI] |
 
 ---
 
@@ -42,7 +66,7 @@ description: |
 建/查关系 ──→ [关系流程]
 找重复 ──→ [去重流程]
 做选题/装配 ──→ [装配流程]
-生成新想法 ──→ [创意引擎]
+生成新想法 ──→ [RAG 灵感引擎]
 看系统状态 ──→ [维护流程]
 ```
 
@@ -52,30 +76,26 @@ description: |
 
 ## 抽取流程
 
-1. 读源文件，按字段规范提取 5 类单元
+1. 读源文件，按字段规范提取内容单元（不是每篇都必须 5 个）
 2. 每个单元补齐：`source_documents`、`themes`、`keywords`、`relationships`
-3. 脉络字段（`narrative_position`、`emotional_tone`、`article_intent`、`source_article_title`）见 `00-规则与索引/脉络字段规范.md`
+3. 脉络字段见 `00-规则与索引/脉络字段规范.md`
 4. 写入 `02-内容单元库/{类型单元}/`
 5. 更新 `03-处理状态/已处理清单.csv`
 
-批量抽取：`node 07-脚本与工具/extract-sample-units.js`
-
-首次建工程：`node 07-脚本与工具/init-content-system.js`
+批量抽取：`node tools/extract-sample-units.js`
+首次建工程：`node tools/init-content-system.js`
 
 ---
 
 ## 关系流程
 
-4 种关系，方向固定：
+10 种关系，分两类：
 
-- `解释`：概念 → 被解释对象
-- `证明`：案例 → 被证明对象
-- `回应`：回应方 → 被回应对象
-- `冲突`：双向，补 `note`
+**逻辑关系（论证用）：** 回应、解释、证明、冲突
+**语义关系（连接用）：** 切面、递进、共振、反讽、变体、隐喻
 
-写入 frontmatter 的 `relationships` 字段。
-
-重建索引：`node 07-脚本与工具/generate-link-map.js`
+自动发现：`node tools/discover-relations.js`
+输出：`03-处理状态/候选关系清单.md`
 
 ---
 
@@ -86,7 +106,7 @@ description: |
 - `完全重复` / `同义重复` → 合并，保留 `canonical: true` 的主单元
 - `近似重复` / `重复讲述` → 不合并，保留独立
 
-生成候选：`node 07-脚本与工具/generate-duplicate-candidates.js`
+生成候选：`node tools/generate-duplicate-candidates.js`
 
 ---
 
@@ -95,75 +115,82 @@ description: |
 主题地图：聚合同主题单元 → `05-主题地图/`
 选题装配：把单元变成可发布的表达骨架 → `06-选题装配/`
 
-模板见 `04-模板/`。
+模板见 `04-模板/`。选题装配支持 6 种文章类型的结构模板。
 
-手动装配：`node 07-脚本与工具/assemble-topic-from-units.js --title '选题' --question QST-ID --concept CON-ID --opinion OPI-ID --case CAS-ID --solution SOL-ID`
-
-自动推荐：`node 07-脚本与工具/assemble-topic-from-units.js --title '选题' --auto --top 3`
-
-智能装配：`node 07-脚本与工具/smart-assemble.js`
+智能装配：`node tools/smart-assemble.js`
 
 ---
 
-## 创意引擎
+## RAG 灵感引擎
 
-这是系统的核心创新层。不只是提取已有内容，而是生成不存在的想法。
+这是系统的核心创新层。使用 embedding 向量化 + 语义检索 + 跨域碰撞，生成不存在的想法。
 
-### 碰撞引擎
-
-从不同主题域随机配对单元，强制合成新问题。
+### 初始化
 
 ```bash
-node 07-脚本与工具/collision-engine.js
-node 07-脚本与工具/collision-engine.js --theme1 教育 --theme2 劳动 --count 10
+# 计算所有单元的 embedding（首次需要 2-3 分钟）
+python tools/rag/embed_units.py
+
+# 增量更新（新增单元后）
+python tools/rag/embed_units.py --update
 ```
 
-输出：`03-处理状态/碰撞候选.md`，每个候选是一个从未出现过的问题种子。
-
-### 张力发现
-
-扫描所有观点单元，找到隐含的逻辑矛盾——那些没有显式标记为「冲突」但实际上对立的观点。
+### 灵感启动器（日常主入口）
 
 ```bash
-node 07-脚本与工具/tension-finder.js
+# 给一个想法，找到素材和碰撞
+python tools/rag/inspire.py "做题家为什么不会作弊"
+
+# 不知道写什么，随机碰撞
+python tools/rag/inspire.py --surprise
+
+# 指定情绪基调
+python tools/rag/inspire.py "高考失利" --tone 刺痛
+
+# 指定文章类型
+python tools/rag/inspire.py "食堂里的阶层" --type 矛盾揭示型
 ```
 
-输出：`03-处理状态/张力报告.md`，列出所有未解决的观点张力。
+输出：灵感卡片（相关素材 + 跨域碰撞 + 框架建议），自动保存到 `08-创意工作区/`。
 
-### 论证模式挖掘
-
-分析你的论证习惯：你最常用的论证结构是什么？哪些结构你很少用？
+### 语义检索
 
 ```bash
-node 07-脚本与工具/pattern-miner.js
+# 以文本查询
+python tools/rag/retrieve.py --query "规训"
+
+# 以单元 ID 查询（找相似单元）
+python tools/rag/retrieve.py --unit OPI-20260603-001
+
+# 按类型/情绪过滤
+python tools/rag/retrieve.py --query "焦虑" --tone 刺痛 --type 概念单元
 ```
 
-输出：`03-处理状态/论证模式报告.md`。
-
-### 随机漫步
-
-从一个随机单元出发，沿最弱关系走 5 步，发现意想不到的内容连接。
+### 跨域碰撞
 
 ```bash
-node 07-脚本与工具/serendipity-feed.js
+# 批量碰撞
+python tools/rag/collide.py --top 20
+
+# 以特定单元为锚点
+python tools/rag/collide.py --anchor OPI-20260603-001
 ```
 
-### 来源产率分析
-
-哪些原始文章产出了最多可复用单元？哪些产出了死重？
+### 关键词碰撞（旧版，无需模型）
 
 ```bash
-node 07-脚本与工具/source-yield.js
+node tools/collide-units.js --top 30
+node tools/discover-relations.js
 ```
 
 ---
 
 ## 维护流程
 
-系统总览：`node 07-脚本与工具/summarize-system.js`
-补全链接：`node 07-脚本与工具/fill-obsidian-links.js`
-重建索引：`node 07-脚本与工具/rebuild-processing-ledger.js`
-来源注册：`node 07-脚本与工具/generate-source-registry.js`
+系统总览：`node tools/summarize-system.js`
+补全链接：`node tools/fill-obsidian-links.js`
+重建索引：`node tools/rebuild-processing-ledger.js`
+来源注册：`node tools/generate-source-registry.js`
 
 ---
 
@@ -172,18 +199,20 @@ node 07-脚本与工具/source-yield.js
 ```
 {工程根}/
 ├── AGENTS.md / CLAUDE.md / SOURCE_OF_TRUTH.md / README.md
-├── 00-规则与索引/          ← 8 份规则文件
+├── 00-规则与索引/          ← 规则文件
 ├── 01-原始素材区/          ← 原始副本，不可改写
-├── 02-内容单元库/          ← 5 类结构化单元
+├── 02-内容单元库/          ← 7 类结构化单元
 ├── 03-处理状态/            ← 进度、索引、报告
-├── 04-模板/                ← 7 份模板
+├── 04-模板/                ← 单元模板和装配模板
 ├── 05-主题地图/            ← 主题聚合层
 ├── 06-选题装配/            ← 面向发布的重组稿
-├── 07-脚本与工具/          ← 23 个 Node.js 脚本
-└── 08-创意工作区/          ← 选题库、创意边界地图
+├── 07-脚本与工具/          ← JS 脚本 + RAG Python 工具
+│   ├── rag/                ← embed_units.py / retrieve.py / collide.py / inspire.py
+│   └── *.js                ← Node.js 自动化脚本
+└── 08-创意工作区/          ← 选题库、工作流、成文
 ```
 
-初始化：`node 07-脚本与工具/init-content-system.js /目标目录`
+初始化：`node tools/init-content-system.js /目标目录`
 
 ---
 
@@ -196,18 +225,6 @@ node 07-脚本与工具/source-yield.js
 - 用户已明确纳入/排除边界
 
 不满足：输出审计结论 + 降级路径。
-
----
-
-## 升档闸门
-
-```
-审计模式 ──→ 样本模式：门槛全过 + 输出目录已定
-样本模式 ──→ 批量模式：15+ 单元 + 关系/去重口径稳定 + 关系校验通过
-批量模式 ──→ 全量模式：连续 2 批无返工 + 抽查误判 ≤ 3/30
-```
-
-默认交付到「系统能用了」：骨架完整 + 首批单元 + 主题地图 + 装配稿 + 关系/去重索引。
 
 ---
 

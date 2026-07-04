@@ -16,9 +16,9 @@
 
 你有几百篇文章散落在文件夹里。它们各自独立，互不相识。
 
-这个系统把每篇文章拆成 5 类**内容单元**（问题、概念、观点、案例、方案），然后：
+这个系统把每篇文章拆成 7 类** 内容单元**（问题、概念、观点、案例、方案），然后：
 
-- 在单元之间建立**关系网络**（回应、解释、证明、冲突）
+- 在单元之间建立**关系网络**（回应、解释、证明、冲突 + 切面、递进、共振、反讽、变体、隐喻）
 - 用**主题地图**聚合相关内容
 - 用**选题装配**跨主题重组出新文章骨架
 - 用**碰撞引擎**把不相关的单元强制合成新想法
@@ -44,7 +44,7 @@
 
 ---
 
-## 5 类内容单元
+## 7 类内容单元
 
 | 类型 | 前缀 | 问什么 | 示例 |
 |------|------|--------|------|
@@ -67,7 +67,7 @@
 从不同主题域随机配对单元，强制合成新问题。
 
 ```bash
-node 07-脚本与工具/collision-engine.js --theme1 教育 --theme2 劳动 --count 10
+python tools/rag/collide.py --theme1 教育 --theme2 劳动 --count 10
 ```
 
 > "工具理性" × "外卖骑手" → 如果外卖骑手是工具理性的极端形态，那教育系统培养的是不是同一种人？
@@ -77,7 +77,7 @@ node 07-脚本与工具/collision-engine.js --theme1 教育 --theme2 劳动 --co
 扫描所有观点单元，找到隐含的逻辑矛盾。
 
 ```bash
-node 07-脚本与工具/tension-finder.js
+python tools/rag/inspire.py --surprise
 ```
 
 > 文章 A 说"努力无用"，文章 B 说"选择比努力重要"——两者都对，但它们之间有一篇未写的文章。
@@ -87,7 +87,7 @@ node 07-脚本与工具/tension-finder.js
 分析你的论证习惯：你最常用什么结构？哪些结构你从没用过？
 
 ```bash
-node 07-脚本与工具/pattern-miner.js
+node tools/pattern-miner.js
 ```
 
 > 你用了 67 次"深层归因"，但从未用过"综合超越"（A 和 B 都不完整，答案是 C）。
@@ -97,7 +97,7 @@ node 07-脚本与工具/pattern-miner.js
 从一个孤立节点出发，沿最弱关系走 5 步，发现意想不到的连接。
 
 ```bash
-node 07-脚本与工具/serendipity-feed.js
+node tools/serendipity-feed.js
 ```
 
 > 你从"做题家孤独"走到了"食物与阶层"。这两个看似无关的节点之间，可能存在一篇文章。
@@ -107,7 +107,7 @@ node 07-脚本与工具/serendipity-feed.js
 哪些原始文章产出了最多可复用单元？
 
 ```bash
-node 07-脚本与工具/source-yield.js
+node tools/source-yield.js
 ```
 
 > "为什么你越努力越孤独"产出了 5 个单元、8 条关系。"大学生金融扫盲"产出了 5 个单元、0 条关系。
@@ -154,21 +154,21 @@ node tools/init-content-system.js /你的/新工程目录
 
 # 3. 生成来源候选与原始索引
 cd /你的/新工程目录
-node 07-脚本与工具/generate-source-registry.js
-node 07-脚本与工具/rebuild-processing-ledger.js
+node tools/generate-source-registry.js
+node tools/rebuild-processing-ledger.js
 
 # 4. 自动抽取首批样本
-node 07-脚本与工具/extract-sample-units.js --files '完整副本/文件1.md,完整副本/文件2.md'
+node tools/extract-sample-units.js --files '完整副本/文件1.md,完整副本/文件2.md'
 
 # 5. 跑校验链路
-node 07-脚本与工具/generate-link-map.js
-node 07-脚本与工具/generate-duplicate-candidates.js
-node 07-脚本与工具/fill-obsidian-links.js
-node 07-脚本与工具/summarize-system.js
+node tools/generate-link-map.js
+node tools/generate-duplicate-candidates.js
+node tools/fill-obsidian-links.js
+node tools/summarize-system.js
 
 # 6. 生成新想法
-node 07-脚本与工具/collision-engine.js
-node 07-脚本与工具/tension-finder.js
+python tools/rag/collide.py
+python tools/rag/inspire.py --surprise
 ```
 
 ---
@@ -273,3 +273,49 @@ git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-.git
 ## 许可
 
 MIT
+
+---
+
+## RAG 语义检索（v2.0 新增）
+
+系统现在支持基于 embedding 向量的语义检索，不再只是关键词匹配。
+
+### 初始化
+
+```bash
+# 计算所有单元的 embedding（首次需要 2-3 分钟，需安装 sentence-transformers）
+pip install sentence-transformers
+python tools/rag/embed_units.py
+```
+
+### 日常使用
+
+```bash
+# 灵感启动：给一个想法，找到素材和碰撞
+python tools/rag/inspire.py "做题家为什么不会作弊"
+
+# 随机碰撞：不知道写什么时用
+python tools/rag/inspire.py --surprise
+
+# 语义检索：精准找素材
+python tools/rag/retrieve.py --query "规训" --type 概念单元
+
+# 跨域碰撞：发现意外关联
+python tools/rag/collide.py --top 20
+```
+
+技术栈：sentence-transformers + BAAI/bge-small-zh-v1.5（512 维中文 embedding）+ 余弦相似度检索
+
+---
+
+## 新增单元类型（v2.0）
+
+除了原来的 5 类分析型单元，新增 2 类感受型单元：
+
+| 类型 | 前缀 | 用途 |
+|------|------|------|
+| 感受单元 | FEE | 记录情绪、直觉、矛盾、困惑，不需要有结论 |
+| 观察单元 | OBS | 记录注意到的现象，不需要有解释 |
+
+方案单元（SOL）现在是可选的——不是每篇文章都需要解决方案。
+
