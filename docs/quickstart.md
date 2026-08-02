@@ -27,7 +27,7 @@ claude skill add XN-289/obsidian-content-system
 ### 手动安装
 
 ```bash
-git clone git@github.com:XN-289/Obsidian-based-content-structuring-system.git
+git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-skill.git
 ```
 
 将 `scaffold/root/` 下的文件复制到你的新工程根目录，将 `scaffold/rules/` 下的文件复制到 `00-规则与索引/`。

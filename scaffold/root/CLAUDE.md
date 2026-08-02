@@ -21,13 +21,18 @@ Before locating files, resolving conflicts, or deciding whether a source has alr
 
 ## Content Unit Types
 
-Phase 1 supports only:
+7 content unit types are supported:
 
-- 问题单元
-- 概念单元
-- 观点单元
-- 案例单元
-- 方案单元
+**分析型单元（论证用）：**
+- 问题单元（QST）
+- 概念单元（CON）
+- 观点单元（OPI）
+- 案例单元（CAS）
+- 方案单元（SOL，可选）
+
+**感受型单元（素材用）：**
+- 感受单元（FEE）
+- 观察单元（OBS）
 
 Evidence is embedded inside viewpoint units or case units rather than stored as an independent type.
 

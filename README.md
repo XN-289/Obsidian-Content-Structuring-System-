@@ -141,7 +141,7 @@ claude skill add XN-289/obsidian-content-system
 ### 手动安装
 
 ```bash
-git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-.git
+git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-skill.git
 ```
 
 ### 最短启动链路
@@ -192,7 +192,7 @@ python tools/rag/inspire.py --surprise
 ├── 04-模板/                     # 7 份模板
 ├── 05-主题地图/                 # 主题聚合层
 ├── 06-选题装配/                 # 面向发布的重组稿
-├── 07-脚本与工具/               # 23 个 Node.js 脚本
+├── 07-脚本与工具/               # 23 个 Node.js + 1 个 Python 脚本
 └── 08-创意工作区/               # 选题库、创意边界地图
 ```
 
@@ -225,6 +225,7 @@ python tools/rag/inspire.py --surprise
 | **`pattern-miner.js`** | **🔬 论证模式挖掘：分析论证习惯** |
 | **`serendipity-feed.js`** | **🎲 随机漫步：发现意外连接** |
 | **`source-yield.js`** | **📊 来源产率：分析原始文章价值** |
+| **`cognitive-expand.py`** | **🧠 认知拓展：画像、盲区、概念碰撞** |
 
 ---
 
@@ -238,8 +239,9 @@ python tools/rag/inspire.py --surprise
 | `SOURCE_OF_TRUTH.md` | 数据权威索引 |
 | `scaffold/` | 新工程初始化文件 |
 | `templates/` | 7 份模板 |
-| `tools/` | 23 个 Node.js 脚本 |
+| `tools/` | 23 个 Node.js + 5 个 Python 脚本 |
 | `docs/` | 快速启动和验收标准 |
+| `examples/` | 5 个示例内容单元（全类型覆盖） |
 
 ---
 
@@ -265,7 +267,7 @@ Not just organization — generate ideas you never thought of from content you a
 ```bash
 claude skill add XN-289/obsidian-content-system
 # or
-git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-.git
+git clone git@github.com:XN-289/Obsidian-Content-Structuring-System-skill.git
 ```
 
 ---
